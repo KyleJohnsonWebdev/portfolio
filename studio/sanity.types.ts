@@ -128,7 +128,7 @@ export type CaseStudy = {
   slug: Slug
   order: number
   summary: string
-  status: 'live' | 'inProgress'
+  status: 'live' | 'inProgress' | 'archived'
   launchDate?: string
   tag?: string
   role: string

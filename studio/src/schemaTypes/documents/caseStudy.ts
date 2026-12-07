@@ -85,9 +85,12 @@ export const caseStudy = defineType({
         list: [
           {title: 'Live', value: 'live'},
           {title: 'In progress', value: 'inProgress'},
+          {title: 'Archived', value: 'archived'},
         ],
         layout: 'radio',
       },
+      description:
+        'Archived = finished or handed off, not being worked on. Add a Live URL if anything is still up to see.',
       initialValue: 'inProgress',
       validation: (rule) => [
         rule.required(),
@@ -268,7 +271,10 @@ export const caseStudy = defineType({
     select: {title: 'title', order: 'order', status: 'status', media: 'heroImage'},
     prepare: ({title, order, status, media}) => ({
       title,
-      subtitle: [order && `#${order}`, status === 'live' ? 'Live' : 'In progress']
+      subtitle: [
+        order && `#${order}`,
+        status === 'live' ? 'Live' : status === 'archived' ? 'Archived' : 'In progress',
+      ]
         .filter(Boolean)
         .join(' · '),
       media,
