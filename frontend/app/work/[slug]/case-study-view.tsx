@@ -79,7 +79,13 @@ export default function CaseStudyView({
         </div>
         {(liveUrl || repoUrl) && (
           <p className="flex flex-wrap gap-x-2 text-secondary">
-            {liveUrl && <a href={liveUrl}>Visit the live site</a>}
+            {liveUrl && (
+              <a href={liveUrl}>
+                {stegaClean(study.status) === 'archived'
+                  ? 'Visit the archived site'
+                  : 'Visit the live site'}
+              </a>
+            )}
             {liveUrl && repoUrl && <span aria-hidden="true">·</span>}
             {repoUrl && <a href={repoUrl}>View the repo</a>}
           </p>

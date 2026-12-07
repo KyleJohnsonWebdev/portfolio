@@ -108,6 +108,10 @@ describe('liveUrlRequiredWhenLive', () => {
   it('passes in-progress work without a URL', () => {
     assert.equal(liveUrlRequiredWhenLive(undefined, 'inProgress'), true)
   })
+  it('passes archived work with or without a URL', () => {
+    assert.equal(liveUrlRequiredWhenLive(undefined, 'archived'), true)
+    assert.equal(liveUrlRequiredWhenLive('https://example.com', 'archived'), true)
+  })
 })
 
 describe('caseStudyObjectsRequired', () => {

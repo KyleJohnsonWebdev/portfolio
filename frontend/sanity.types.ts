@@ -128,7 +128,7 @@ export type CaseStudy = {
   slug: Slug
   order: number
   summary: string
-  status: 'live' | 'inProgress'
+  status: 'live' | 'inProgress' | 'archived'
   launchDate?: string
   tag?: string
   role: string
@@ -478,7 +478,7 @@ export type CaseStudyQueryResult = {
   title: string
   slug: string
   summary: string
-  status: 'inProgress' | 'live'
+  status: 'archived' | 'inProgress' | 'live'
   launchDate: string | null
   role: string
   stack: Array<string>
@@ -571,7 +571,7 @@ export type HomeQueryResult = {
     title: string
     slug: string
     summary: string
-    status: 'inProgress' | 'live'
+    status: 'archived' | 'inProgress' | 'live'
     launchDate: string | null
     tag: string | null
     outcome: Metric
